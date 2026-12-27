@@ -32,9 +32,15 @@ and the license; raw statistics stay private. Upstream documentation and
 attribution follow below.
 
 Local checks need prek 0.5.0 or later, uv, and Zig 0.16.0 or later on `PATH`.
-CI runs the checks in `.pre-commit-config.yaml` (including `zig fmt --check` and
-`zig build test`) with `prek run --all-files --hook-stage manual`, then
-`zig build` and `uv run --isolated --managed-python --no-project --python 3.15 python scripts/smoke.py`.
+Run CI's hooks, build and smoke test locally. The hooks in
+`.pre-commit-config.yaml` include `zig fmt --check` and `zig build test`.
+
+```sh
+prek run --all-files --hook-stage manual
+zig build
+env -u UV_PYTHON_PREFERENCE uv run --isolated --managed-python --no-project --python 3.15 python scripts/smoke.py
+```
+
 The smoke test replays `tests/fixtures/stats.json` offline and checks both SVGs.
 
 <!--
