@@ -32,8 +32,8 @@ and the license; raw statistics stay private. Upstream documentation and
 attribution follow below.
 
 Local checks need prek 0.5.0 or later, uv, and Zig 0.16.0 or later on `PATH`.
-Run the same checks as CI locally. The hooks in `.pre-commit-config.yaml`
-include `zig fmt --check` and `zig build test`.
+Run CI's hooks, build and smoke test locally. The hooks in
+`.pre-commit-config.yaml` include `zig fmt --check` and `zig build test`.
 
 ```sh
 prek run --all-files --hook-stage manual
