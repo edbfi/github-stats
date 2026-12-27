@@ -10,6 +10,7 @@ concurrency:
   group: ${{ github.event_name == 'pull_request' && format('ci-pr-{0}-{1}', github.event.pull_request.number, github.event.pull_request.head.sha) || format('ci-{0}', github.sha) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  # Run all PR checks here or gate them through ci-ok. Path filters can leave this required check pending.
   ci-ok:
     runs-on: ubuntu-latest
     timeout-minutes: 20
