@@ -33,8 +33,8 @@ attribution follow below.
 
 CI runs the checks in `.pre-commit-config.yaml` (including `zig fmt --check` and
 `zig build test`) with `prek run --all-files --hook-stage manual`, then
-`zig build` and `python3 scripts/smoke.py`, which replays
-`tests/fixtures/stats.json` offline and checks both SVGs.
+`zig build` and `uv run --no-project --python 3.15 python scripts/smoke.py`.
+The smoke test replays `tests/fixtures/stats.json` offline and checks both SVGs.
 
 <!--
 https://github.community/t/support-theme-context-for-images-in-light-vs-dark-mode/147981/84
